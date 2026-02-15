@@ -1,0 +1,12 @@
+INFO - main.py - 2026-02-16 01:50:22,711 - Using device: cpu
+INFO - main.py - 2026-02-16 01:50:22,716 - Writing log file to exp\logs\new_experiment
+INFO - main.py - 2026-02-16 01:50:22,717 - Exp instance id = 14268
+INFO - main.py - 2026-02-16 01:50:22,717 - Exp comment = 
+ERROR - main.py - 2026-02-16 01:56:11,722 - Error in training: ReduceLROnPlateau.__init__() got an unexpected keyword argument 'verbose'
+ERROR - main.py - 2026-02-16 01:56:11,730 - Traceback (most recent call last):
+  File "C:\Users\tawsh\OneDrive\Desktop\Machine_learning\LDSB\main.py", line 242, in main
+    runner.train_path()
+  File "C:\Users\tawsh\OneDrive\Desktop\Machine_learning\LDSB\runners9bigbatch_uni_nox0\diffusion.py", line 210, in train_path
+    scheduler_path=torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer_path, mode='min',
+TypeError: ReduceLROnPlateau.__init__() got an unexpected keyword argument 'verbose'
+

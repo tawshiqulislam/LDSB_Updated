@@ -7,7 +7,8 @@ class VisionDataset(data.Dataset):
     _repr_indent = 4
 
     def __init__(self, root, transforms=None, transform=None, target_transform=None):
-        if isinstance(root, torch._six.string_classes):
+        import collections.abc
+        if isinstance(root, str):
             root = os.path.expanduser(root)
         self.root = root
         

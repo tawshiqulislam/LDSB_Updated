@@ -222,12 +222,27 @@ def main():
         runner = Diffusion(args, config)
         if args.sample:
             # runner.sample()
-            runner.sample_our()
+            # runner.sample_our()
+            try: 
+                runner.sample_our()
+            except Exception as e: 
+                logging.error("Error in sampling: %s", e) 
+                logging.error(traceback.format_exc())
         elif args.test:
-            runner.test()
+            # runner.test()
+            try: 
+                runner.test()
+            except Exception as e: 
+                logging.error("Error in testing: %s", e) 
+                logging.error(traceback.format_exc())
         else:
             # runner.train()
-            runner.train_path()
+            # runner.train_path()
+            try: 
+                runner.train_path()
+            except Exception as e: 
+                logging.error("Error in training: %s", e) 
+                logging.error(traceback.format_exc())
     except Exception:
         logging.error(traceback.format_exc())
 
