@@ -1,3 +1,4 @@
+# For quick testing(4 GB VRAM, 8 GB RAM, i7-12th gen Laptop), you can set:
 data:
     dataset: "CIFAR10"
     image_size: 32
@@ -7,7 +8,7 @@ data:
     gaussian_dequantization: false
     random_flip: true
     rescaled: true
-    num_workers: 4
+    num_workers: 2   # fewer workers, less RAM load
 
 model:
     type: "simple"
@@ -16,39 +17,42 @@ model:
     ch: 128
     ch_mult: [1, 2, 2, 2]
     num_res_blocks: 2
-    attn_resolutions: [16, ]
+    attn_resolutions: [16]
     dropout: 0.1
     var_type: fixedlarge
     ema_rate: 0.9999
-#    ema: True
-    ema: False
+    ema: True
     resamp_with_conv: True
 
 diffusion:
     beta_schedule: linear
     beta_start: 0.0001
     beta_end: 0.02
-    num_diffusion_timesteps: 1000
+    num_diffusion_timesteps: 500    # fewer steps for speed
+    timesteps: 50                   # must be <= num_diffusion_timesteps
 
 training:
-    batch_size: 128
-#    batch_size: 2
-    n_epochs: 10
-    n_iters: 5000000
-    snapshot_freq: 500
-    validation_freq: 2000
+    batch_size: 16       # smaller batch, fits easily in 4 GB VRAM
+    n_epochs: 1          # just one epoch for quick runs
+    n_iters: 1         # short iteration count, can increase to 1000 if stable
+    snapshot_freq: 100   # save checkpoints more often
+    validation_freq: 200 # validate more frequently
 
 sampling:
-    batch_size: 64
+    batch_size: 16
     last_only: True
 
 optim:
-    weight_decay: 0.000
+    weight_decay: 0.0
     optimizer: "Adam"
-    lr: 0.0001
-#    lr: 0.00001
-#    lr: 0.02
+    lr: 0.0002
     beta1: 0.9
     amsgrad: false
     eps: 0.00000001
     grad_clip: 1.0
+
+# For quick testing(4 GB VRAM), you can set:
+# batch_size: 8
+# num_diffusion_timesteps: 200
+# timesteps: 50
+# n_iters: 3000

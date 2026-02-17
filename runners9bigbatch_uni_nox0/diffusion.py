@@ -210,7 +210,6 @@ class Diffusion(object):
         scheduler_path=torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer_path, mode='min',
                                                                               factor=0.5,
                                                                               patience=patience,
-                                                                              verbose=True,
                                                                               threshold=1e-12, threshold_mode='rel',
                                                                               cooldown=int(patience / 10), min_lr=1e-11,
                                                                               eps=1e-18)
@@ -232,7 +231,6 @@ class Diffusion(object):
         scheduler_path = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer_path, mode='min',
                                                                     factor=0.5,
                                                                     patience=patience,
-                                                                    verbose=True,
                                                                     threshold=1e-12, threshold_mode='rel',
                                                                     cooldown=int(patience / 10), min_lr=1e-11,
                                                                     eps=1e-18)
@@ -253,7 +251,6 @@ class Diffusion(object):
         scheduler_path = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer_path, mode='min',
                                                                     factor=0.5,
                                                                     patience=patience,
-                                                                    verbose=True,
                                                                     threshold=1e-12, threshold_mode='rel',
                                                                     cooldown=int(patience / 10), min_lr=1e-11,
                                                                     eps=1e-18)
@@ -274,7 +271,6 @@ class Diffusion(object):
         scheduler_path = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer_path, mode='min',
                                                                     factor=0.5,
                                                                     patience=patience,
-                                                                    verbose=True,
                                                                     threshold=1e-12, threshold_mode='rel',
                                                                     cooldown=int(patience / 10), min_lr=1e-11,
                                                                     eps=1e-18)

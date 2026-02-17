@@ -1,3 +1,6 @@
+# Commands:
+1. python main.py --config cifar10.yml --doc new_experiment --timesteps 50 
+
 # LDSB
 [CVPR 2025] Pytorch Implementation of the Paper "Finding Local Diffusion Schr\"odinger Bridge using Kolmogorov-Arnold Network"
 
